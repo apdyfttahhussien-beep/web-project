@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ROYALSUIT - Contact</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+<link rel="stylesheet" href="contact.css">
+<body>
+
+ <header class="header">
+        <div class="logo">
+            ROYAL<span>SUIT</span>
+        </div>
+        <nav id="navbar">
+            <a href="index.html" class="active">home</a>
+            <a href="about.html">about</a>
+            <!-- <a href="suit.html">oursuit</a> -->
+             <a href="booking.html">booking</a>
+            <a href="contact.html">contact</a>
+            <a href="login.html" class="login-btn">login</a>
+
+        </nav>
+<button class="menu-btn" id="menu-btn"></button>
+    </header>
+
+<div class="contact">
+    <h2>Contact Us</h2>
+    <p>Have a question? Contact us below.</p>
+
+    <form action="/contact" method="POST">
+
+        <input type="text" name="fullname"
+        placeholder="Your Name" required>
+
+        <input type="email" name="email"
+        placeholder="Your Email" required>
+
+        <input type="text" name="subject"
+        placeholder="Subject">
+
+        <textarea name="message"
+        placeholder="Your Message" required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+</div>
+
+<footer>
+    © 2026 ROYALSUIT. All Rights Reserved.
+</footer>
+
+</body>
+</html>
