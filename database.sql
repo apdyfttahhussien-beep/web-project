@@ -31,3 +31,6 @@ CREATE TABLE bookings (
   FOREIGN KEY (user_id) REFERENCES users(id),
   FOREIGN KEY (suit_id) REFERENCES suits(id)
 );
+
+INSERT INTO suits (name, description, price_per_day, image) VALUES
+('Classic Black Suit', 'Two-piece suit for formal events', 500.00, 'imges/suit.webp');
