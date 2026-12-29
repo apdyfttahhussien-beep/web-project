@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ROYALSUIT</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h1>ROYALSUIT</h1>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="booking.html">Booking</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html">Register</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main class="register-container">
+    <form id="register-form">
+        <h2>Create Account</h2>
+
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+               minlength="8" required>
+
+        <button type="submit">Register</button>
+
+        <p>Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+    </form>
+</main>
+
+<footer>
+    <p>&copy; 2026 ROYALSUIT. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
