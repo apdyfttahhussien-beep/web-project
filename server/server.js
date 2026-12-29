@@ -71,4 +71,23 @@ app.post('/api/login', async (req, res) => {
 });
 
 
+function getToken(req) {
+  const match = (req.headers.cookie || '').match(/(?:^|; )token=([^;]+)/);
+  return match ? match[1] : null;
+}
+
+app.get('/api/me', (req, res) => {
+  const user = sessions.get(getToken(req));
+  if (!user) {
+    return res.status(401).json({ message: 'Not logged in' });
+  }
+  res.json(user);
+});
+
+app.post('/api/logout', (req, res) => {
+  sessions.delete(getToken(req));
+  res.clearCookie('token');
+  res.json({ message: 'Logged out' });
+});
+
 app.listen(3000, () => console.log('http://localhost:3000'));
