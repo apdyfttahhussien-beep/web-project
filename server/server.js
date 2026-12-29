@@ -3,7 +3,9 @@ const mysql = require('mysql2/promise');
 const path = require('path');
 const crypto = require('crypto');
 
+
 const app = express();
+const sessions = new Map(); // token -> logged-in user
 const db = mysql.createPool({
   host: 'localhost',
   user: process.env.DB_USER,
@@ -43,6 +45,29 @@ app.post('/api/register', async (req, res) => {
     console.error(error);
     res.status(500).json({ message: 'Server error' });
   }
+});
+app.post('/api/login', async (req, res) => {
+  const { email, password } = req.body || {};
+  if (!email || !password) {
+    return res.status(400).json({ message: 'Enter email and password' });
+  }
+
+  const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+  const user = rows[0];
+  if (!user) {
+    return res.status(401).json({ message: 'Wrong email or password' });
+  }
+
+  const [salt, savedHash] = user.password_hash.split(':');
+  const hash = crypto.scryptSync(password, salt, 64);
+  if (!crypto.timingSafeEqual(hash, Buffer.from(savedHash, 'hex'))) {
+    return res.status(401).json({ message: 'Wrong email or password' });
+  }
+
+  const token = crypto.randomBytes(32).toString('hex');
+  sessions.set(token, { id: user.id, role: user.role });
+  res.cookie('token', token, { httpOnly: true, sameSite: 'strict' });
+  res.json({ full_name: user.full_name, role: user.role });
 });
 
 
