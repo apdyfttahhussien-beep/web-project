@@ -33,4 +33,6 @@ CREATE TABLE bookings (
 );
 
 INSERT INTO suits (name, description, price_per_day, image) VALUES
-('Classic Black Suit', 'Two-piece suit for formal events', 500.00, 'imges/suit.webp');
+('Classic Black Suit', 'Elegant wedding collection.', 2500, 'imges/suit.webp'),
+('Modern Business Suit', 'Perfect for business meetings.', 3000, 'imges/suit.webp'),
+('Luxury Formal Suit', 'Look professional at every event.', 3500, 'imges/suit.webp');

@@ -1,5 +1,6 @@
 const express = require('express');
 const mysql = require('mysql2/promise');
+const path = require('path');
 
 const app = express();
 const db = mysql.createPool({
@@ -11,9 +12,7 @@ const db = mysql.createPool({
   
 });
 
-app.get('/', (req, res) => {
-  res.send('Server is working');
-});
+app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('/api/suits', async (req, res) => {
   const [rows] = await db.query('SELECT * FROM suits');
   res.json(rows);
