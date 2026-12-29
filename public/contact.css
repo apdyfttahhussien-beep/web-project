@@ -23,80 +23,6 @@ body {
 
 /* HEADER */
 
-.header {
-    width: 100%;
-    padding: 22px 8%;
-    background: #080808;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.logo {
-    font-size: 26px;
-    font-weight: bold;
-    color: var(--gold);
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: white;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-}
-
-nav a {
-    text-decoration: none;
-    color: white;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-nav a:hover,
-nav a.active {
-    color: var(--gold);
-}
-
-.login-btn {
-    background: var(--gold);
-    color: black;
-    padding: 12px 23px;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-.login-btn:hover {
-    background: white;
-    color: black;
-}
-
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 27px;
-    cursor: pointer;
-}
-
-body {
-    margin: 0;
-    background: #111;
-    color: white;
-    font-family: Arial;
-}
-
-/* HEADER */
-/* 
 header {
     background: black;
     padding: 20px 40px;
@@ -116,17 +42,36 @@ header {
 nav {
     display: flex;
     gap: 20px;
+    align-items: center;
 }
 
 nav a {
     color: white;
     text-decoration: none;
     font-size: 16px;
+    transition: 0.3s;
 }
 
 nav a:hover {
     color: #d4af37;
-} */
+}
+
+nav a.active {
+    color: #d4af37;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 5px;
+}
+
+
+
+
+body {
+    margin: 0;
+    background: #111;
+    color: white;
+    font-family: Arial;
+}
+
 
 /* CONTACT */
 

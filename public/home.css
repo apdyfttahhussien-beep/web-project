@@ -23,71 +23,45 @@ body {
 
 /* HEADER */
 
-.header {
-    width: 100%;
-    padding: 22px 8%;
-    background: #080808;
-font-family: sans-serif;
+header {
+    background: black;
+    padding: 20px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    border-bottom: 2px solid #d4af37;
 }
 
-.logo {
-    font-size: 26px;
-    font-weight: bold;
-    color: var(--gold);
+.logo h1 {
+    color: #d4af37;
+    font-size: 28px;
+    margin: 0;
     letter-spacing: 2px;
-}
-
-.logo span {
-    color: white;
 }
 
 nav {
     display: flex;
+    gap: 20px;
     align-items: center;
-    gap: 28px;
 }
 
 nav a {
+    color: white;
     text-decoration: none;
-    color: white;
-    font-size: 14px;
+    font-size: 16px;
     transition: 0.3s;
-    font-family: sans-serif;
 }
 
-nav a:hover,
+nav a:hover {
+    color: #d4af37;
+}
+
 nav a.active {
-    color: var(--gold);
+    color: #d4af37;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 5px;
 }
 
-.login-btn {
-    background: var(--gold);
-    color: black;
-    padding: 12px 23px;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-.login-btn:hover {
-    background: white;
-    color: black;
-}
-
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 27px;
-    cursor: pointer;
-}
 
 
 /* HERO */
