@@ -5,7 +5,7 @@ const crypto = require('crypto');
 
 
 const app = express();
-const sessions = new Map(); // token -> logged-in user
+const sessions = new Map(); 
 const db = mysql.createPool({
   host: 'localhost',
   user: process.env.DB_USER,
@@ -20,7 +20,7 @@ app.get('/api/suits', async (req, res) => {
   const [rows] = await db.query('SELECT * FROM suits');
   res.json(rows);
 });
-app.use(express.json()); // lets the server read JSON sent to it
+app.use(express.json());
 
 app.post('/api/register', async (req, res) => {
   const { full_name, email, password } = req.body || {};
