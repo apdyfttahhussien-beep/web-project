@@ -129,4 +129,37 @@ app.post('/api/bookings', async (req, res) => {
   res.status(201).json({ message: 'Booked', total });
 });
 
+function isAdmin(req) {
+  const user = sessions.get(getToken(req));
+  return user && user.role === 'admin';   // 1
+}
+
+app.get('/api/bookings', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ message: 'Admins only' });
+
+  const [rows] = await db.query(
+    `SELECT b.id, u.full_name, s.name AS suit_name,
+            DATE_FORMAT(b.rental_date, '%Y-%m-%d') AS rental_date,
+            DATE_FORMAT(b.return_date, '%Y-%m-%d') AS return_date,
+            b.total_price, b.status
+     FROM bookings b
+     JOIN users u ON b.user_id = u.id
+     JOIN suits s ON b.suit_id= s.id
+     ORDER BY b.id DESC`  
+  );
+  res.json(rows);
+});
+
+app.put('/api/bookings/:id', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ message: 'Admins only' });
+
+  const { status } = req.body || {};
+  if (!['confirmed', 'returned', 'cancelled'].includes(status)) {
+    return res.status(400).json({ message: 'Invalid status' });
+  }
+
+  await db.query('UPDATE bookings SET status = ? WHERE id = ?', [status, req.params.id]);  
+  res.json({ message: 'Updated' });
+});
+
 app.listen(3000, () => console.log('http://localhost:3000'));

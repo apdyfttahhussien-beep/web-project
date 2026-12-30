@@ -1,6 +1,7 @@
 const form = document.getElementById("login-form");
 form.addEventListener("submit",async(event)=>{
 event.preventDefault();
+body.textContent="";
 const response = await fetch('/api/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
