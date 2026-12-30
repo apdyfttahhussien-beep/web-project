@@ -90,4 +90,43 @@ app.post('/api/logout', (req, res) => {
   res.json({ message: 'Logged out' });
 });
 
+
+app.post('/api/bookings', async (req, res) => {
+  const user = sessions.get(getToken(req));
+  if (!user) return res.status(401).json({ message: 'Please log in first' });
+
+  const { suit_id, rental_date, return_date, delivery } = req.body || {};
+  const start = new Date(rental_date);
+  const end = new Date(return_date);
+
+  if (!suit_id || isNaN(start) || isNaN(end) || !['pickup', 'delivery'].includes(delivery)) {
+    return res.status(400).json({ message: 'Fill all fields' });
+  }
+  if (end < start) {   
+    return res.status(400).json({ message: 'Return date is before rental date' });
+  }
+
+  const [suits] = await db.query('SELECT * FROM suits WHERE id = ?', [suit_id]);
+  if (!suits[0]) return res.status(404).json({ message: 'Suit not found' });
+
+  const [taken] = await db.query(
+    `SELECT id FROM bookings WHERE suit_id = ? AND status <> 'cancelled'
+     AND rental_date <= ? AND return_date >= ?`,
+    [suit_id, return_date, rental_date]
+  );
+  if (taken.length > 0) {
+    return res.status(409).json({ message: 'Suit is already booked for those dates' });
+  }
+
+  const days = Math.max(1, (end - start) / (1000 * 60 * 60 * 24));
+  const total = days * suits[0].price_per_day;  
+
+  await db.query(
+    `INSERT INTO bookings (user_id, suit_id, rental_date, return_date, delivery, total_price)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [user.id, suit_id, rental_date, return_date, delivery, total]   // 3
+  );
+  res.status(201).json({ message: 'Booked', total });
+});
+
 app.listen(3000, () => console.log('http://localhost:3000'));
