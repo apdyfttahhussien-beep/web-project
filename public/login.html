@@ -25,19 +25,20 @@
 <div class="login">  
 <h2>Login</h2>
 
-<form>
-    <input type="email" placeholder="Enter Email" required>
-    <input type="password" placeholder="Enter Password" required>
+<form id="login-form">
+    <input id="email"name="email" type="email" placeholder="Enter Email" required>
+    <input id="password"name="password" type="password" placeholder="Enter Password" required>
 
     <button type="submit">Login</button>
+    <p id="message"></p>
 </form>
 
-<p>Don't have an account? <a href="#">Register</a></p>
+<p>Don't have an account? <a href="register.html">Register</a></p>
 
 </div>
 
 <footer>     © 2026 ROYALSUIT </footer>
 
-
+<script src="js/login.js"></script>
 </body>
 </html>
