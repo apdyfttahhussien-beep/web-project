@@ -27,34 +27,31 @@
          <h2>Book Your Suit</h2>
 
 
-<form>
-    <input type="text" placeholder="Full Name" required>
-    <input type="email" placeholder="Email" required>
-
-    <select required>
+<form id="booking-form">
+    <select id="suit_id" name="suit_id" required>
         <option value="">Choose Suit</option>
-        <option>Black Suit</option>
-        <option>Blue Suit</option>
-        <option>Wedding Suit</option>
     </select>
 
     <label>Rental Date</label>
-    <input type="date" required>
+    <input id="rental_date" name="rental_date" type="date" required>
 
     <label>Return Date</label>
-    <input type="date" required>
+    <input id="return_date" name="return_date" type="date" required>
 
-    <select>
-        <option>Store Pickup</option>
-        <option>Home Delivery</option>
+    <select id="delivery" name="delivery">
+        <option value="pickup">Store Pickup</option>
+        <option value="delivery">Home Delivery</option>
     </select>
 
     <button type="submit">Book Now</button>
+    <p id="message"></p>
 </form>
 
 
 </div>
 
 <footer>     © 2026 ROYALSUIT </footer>
-
-</body> </html>
+<script src="js/booking.js"></script>
+<script src="js/nav.js"></script>
+</body>
+ </html>
